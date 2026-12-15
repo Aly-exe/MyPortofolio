@@ -1,59 +1,77 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <style>
-    body {
-      margin: 0;
-      background-color: #0a192f; /* Navy blue من ألوان البورتفوليو */
-      color: #ccd6f6; /* Sky blue فاتح */
-      font-family: Arial, sans-serif;
-    }
-  
-    #loader {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      font-size: 18px;
-    }
-  </style>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="/">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Ali Sayed Raslan (Software Engineer _ Flutter Developer)">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- iOS meta tags & icons -->
+  <title>Ali Sayed - Flutter Developer, Cairo</title>
+  <meta name="description" content="Flutter developer in Cairo. Two years building Android and iOS apps with Dart, Bloc, REST APIs and Firebase. Kora Byte has passed 500 users.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ali Sayed - Flutter Developer">
+  <meta property="og:description" content="Flutter developer in Cairo. Android and iOS apps with Dart, Bloc, REST APIs and Firebase. Kora Byte has passed 500 users.">
+  <meta property="og:image" content="favicon.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="Ali Raslan">
+  <meta name="apple-mobile-web-app-title" content="Ali Sayed">
   <link rel="apple-touch-icon" href="favicon.jpeg">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.jpeg"/>
-
-  <title>Ali Raslan</title>
+  <link rel="icon" type="image/png" href="favicon.jpeg">
   <link rel="manifest" href="manifest.json">
+
+  <style>
+    body {
+      margin: 0;
+      background: #1B33E8;
+      color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+    #loader {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      gap: 16px;
+      transition: opacity .35s ease;
+    }
+    #loader .nm {
+      font-size: 13px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    #loader .bar { width: 120px; height: 4px; background: #E9FF3F; }
+    #loader p {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      opacity: .72;
+    }
+  </style>
 </head>
 <body>
   <div id="loader">
-    <img src="favicon.jpeg" alt="App Logo" style="width:100px;margin-bottom:20px;">
-    <p>Loading Portfolio...</p>
+    <div class="nm">Ali Sayed</div>
+    <div class="bar"></div>
+    <p>Loading</p>
   </div>
+
+  <script>
+    // The page removes its own loader as soon as Flutter draws the first frame,
+    // so main.dart does not need any HTML-side code any more.
+    window.addEventListener('flutter-first-frame', function () {
+      var loader = document.getElementById('loader');
+      if (!loader) return;
+      loader.style.opacity = '0';
+      setTimeout(function () { loader.remove(); }, 350);
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
