@@ -45,7 +45,7 @@ class PhotoCard extends StatelessWidget {
                     ],
                   ),
                   child: Image.asset(
-                    'assets/images/Ali.jpeg',
+                    'assets/images/alybnraslan.jpg',
                     height: stacked ? 290 : 396,
                     width: double.infinity,
                     fit: BoxFit.cover,

@@ -38,9 +38,17 @@ class LayoutMetrics {
   bool get isStacked => width < AppBreakpoints.stacked;
 
   /// The gutter on both sides of the content.
-  double get pagePadding => isPhone ? 18 : (isTablet ? 32 : 56);
+  double get pagePadding => isPhone ? 20 : (isTablet ? 40 : 64);
 
-  /// Vertical room between two stacked sections.
+  /// Room above and below a section's content. Every section uses the same
+  /// number on both sides, so the rule between two sections always has the
+  /// same air above and below it and no two sections run together.
+  double get sectionSpacing => isStacked ? 34 : 48;
+
+  /// Space between a section title and the content under it.
+  double get headingGap => isStacked ? 16 : 22;
+
+  /// Vertical room inside the blue hero block.
   double get sectionGap => isStacked ? 26 : 34;
 
   /// The three hero headline lines.

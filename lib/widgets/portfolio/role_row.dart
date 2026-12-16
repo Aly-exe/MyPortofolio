@@ -52,7 +52,7 @@ class RoleRow extends StatelessWidget {
     );
 
     return Container(
-      padding: EdgeInsets.symmetric(vertical: stacked ? 14 : 18),
+      padding: EdgeInsets.symmetric(vertical: stacked ? 18 : 22),
       decoration: const BoxDecoration(
         border: Border(bottom: BorderSide(color: kHairline, width: 1)),
       ),

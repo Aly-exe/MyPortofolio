@@ -34,10 +34,7 @@ class WorkSection extends StatelessWidget {
 
     return PageFrame(
       metrics: metrics,
-      padding: EdgeInsets.only(
-        top: stacked ? 26 : 40,
-        bottom: stacked ? 26 : 34,
-      ),
+      padding: EdgeInsets.symmetric(vertical: metrics.sectionSpacing),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -47,7 +44,7 @@ class WorkSection extends StatelessWidget {
             trailing:
                 '${kProjects.length.toString().padLeft(2, '0')} PROJECTS',
           ),
-          SizedBox(height: stacked ? 14 : 20),
+          SizedBox(height: metrics.headingGap),
           if (stacked) _ShelfStrip(
             activeIndex: activeIndex,
             hoveredIndex: hoveredIndex,

@@ -16,12 +16,12 @@ class VideosSection extends StatelessWidget {
     final bool stacked = metrics.isStacked;
     return PageFrame(
       metrics: metrics,
-      padding: EdgeInsets.only(bottom: stacked ? 26 : 34),
+      padding: EdgeInsets.symmetric(vertical: metrics.sectionSpacing),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           SectionHeading(title: 'VIDEOS', metrics: metrics),
-          SizedBox(height: stacked ? 12 : 16),
+          SizedBox(height: metrics.headingGap),
           VideoCard(metrics: metrics),
         ],
       ),

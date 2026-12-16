@@ -17,7 +17,7 @@ class SiteFooter extends StatelessWidget {
     final bool stacked = metrics.isStacked;
     return PageFrame(
       metrics: metrics,
-      padding: EdgeInsets.symmetric(vertical: stacked ? 16 : 22),
+      padding: EdgeInsets.symmetric(vertical: stacked ? 20 : 26),
       child: Row(
         children: <Widget>[
           Text(

@@ -33,7 +33,7 @@ class DownloadsSection extends StatelessWidget {
       color: kInk,
       child: PageFrame(
         metrics: metrics,
-        padding: EdgeInsets.symmetric(vertical: stacked ? 30 : 44),
+        padding: EdgeInsets.symmetric(vertical: stacked ? 36 : 56),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[

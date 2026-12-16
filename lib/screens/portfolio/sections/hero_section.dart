@@ -27,15 +27,33 @@ class HeroSection extends StatelessWidget {
     final bool stacked = metrics.isStacked;
     final double titleSize = metrics.heroTitleSize;
 
-    final Widget left = Column(
+    // The three headline lines, as one block so it can shrink as a unit when
+    // the column is narrower than the type (the 820-1099 band used to clip the
+    // full stop off DEVELOPER. and drop it onto a line of its own).
+    final Widget headline = Column(
+      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text('FLUTTER', style: displayStyle(titleSize, Colors.white)),
         Text('DEVELOPER.', style: displayStyle(titleSize, Colors.white)),
         Text('CAIRO.', style: displayStyle(titleSize, kAccentSoft)),
-        SizedBox(height: stacked ? 16 : 26),
+      ],
+    );
+
+    final Widget left = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        if (stacked)
+          headline
+        else
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: headline,
+          ),
+        SizedBox(height: stacked ? 18 : 28),
         Container(height: 2, color: Colors.white.withOpacity(0.35)),
-        SizedBox(height: stacked ? 14 : 22),
+        SizedBox(height: stacked ? 16 : 24),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 520),
           child: Text(
@@ -49,9 +67,9 @@ class HeroSection extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(height: stacked ? 20 : 28),
+        SizedBox(height: stacked ? 24 : 32),
         Wrap(
-          spacing: stacked ? 22 : 34,
+          spacing: stacked ? 24 : 36,
           runSpacing: 14,
           children: <Widget>[
             _HeroStat(value: '2+ YRS', label: 'Freelance', metrics: metrics),
@@ -63,7 +81,7 @@ class HeroSection extends StatelessWidget {
             _HeroStat(value: '05', label: 'Apps built', metrics: metrics),
           ],
         ),
-        SizedBox(height: stacked ? 22 : 28),
+        SizedBox(height: stacked ? 26 : 32),
         Wrap(
           spacing: 10,
           runSpacing: 10,
@@ -88,8 +106,8 @@ class HeroSection extends StatelessWidget {
     return PageFrame(
       metrics: metrics,
       padding: EdgeInsets.only(
-        top: stacked ? 22 : 40,
-        bottom: stacked ? 34 : 56,
+        top: stacked ? 26 : 44,
+        bottom: stacked ? 40 : 60,
       ),
       child: stacked
           ? Column(

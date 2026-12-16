@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-
 import '../../core/layout/layout_metrics.dart';
 import '../../core/theme/app_colors.dart';
+import '../../widgets/common/section_rule.dart';
 import 'portfolio_section.dart';
 import 'sections/contact_section.dart';
 import 'sections/downloads_section.dart';
@@ -17,6 +17,10 @@ import 'sections/writing_section.dart';
 /// The whole page: one column of sections, with the layout metrics worked out
 /// once per frame and handed down. The only state here is which project is
 /// selected, which sleeve the pointer is over, and where to scroll.
+///
+/// A hairline [SectionRule] runs between the paper sections, so it is obvious
+/// where one ends and the next begins. The black downloads block and the blue
+/// contact block separate themselves with their own background.
 class PortfolioPage extends StatefulWidget {
   const PortfolioPage({super.key});
 
@@ -93,15 +97,19 @@ class _PortfolioPageState extends State<PortfolioPage> {
                     onHover: _hover,
                   ),
                 ),
+                const SectionRule(),
                 WritingSection(metrics: metrics),
+                const SectionRule(),
                 _anchored(
                   PortfolioSection.stack,
                   StackSection(metrics: metrics),
                 ),
+                const SectionRule(),
                 _anchored(
                   PortfolioSection.experience,
                   ExperienceSection(metrics: metrics),
                 ),
+                const SectionRule(),
                 _anchored(
                   PortfolioSection.videos,
                   VideosSection(metrics: metrics),

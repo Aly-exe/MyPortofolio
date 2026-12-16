@@ -19,7 +19,7 @@ class WritingSection extends StatelessWidget {
     final bool stacked = metrics.isStacked;
     return PageFrame(
       metrics: metrics,
-      padding: EdgeInsets.only(bottom: stacked ? 26 : 34),
+      padding: EdgeInsets.symmetric(vertical: metrics.sectionSpacing),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -28,13 +28,13 @@ class WritingSection extends StatelessWidget {
             metrics: metrics,
             trailing: '${kPosts.length.toString().padLeft(2, '0')} POSTS',
           ),
-          SizedBox(height: stacked ? 14 : 18),
+          SizedBox(height: metrics.headingGap),
           Container(
             decoration: BoxDecoration(
               border: Border.all(color: kInk, width: 2),
               color: kPaperSoft,
             ),
-            padding: EdgeInsets.all(stacked ? 18 : 28),
+            padding: EdgeInsets.all(stacked ? 20 : 32),
             child: kPosts.isEmpty
                 ? WritingEmptyState(metrics: metrics)
                 : PostList(posts: kPosts, metrics: metrics),

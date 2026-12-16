@@ -8,6 +8,7 @@ import '../../../core/utils/link_opener.dart';
 import '../../../widgets/buttons/ghost_button.dart';
 import '../../../widgets/buttons/solid_button.dart';
 import '../../../widgets/common/page_frame.dart';
+import '../../../widgets/common/social_row.dart';
 
 /// The blue LET'S TALK block at the bottom.
 class ContactSection extends StatelessWidget {
@@ -22,7 +23,7 @@ class ContactSection extends StatelessWidget {
       color: kAccent,
       child: PageFrame(
         metrics: metrics,
-        padding: EdgeInsets.symmetric(vertical: stacked ? 30 : 48),
+        padding: EdgeInsets.symmetric(vertical: stacked ? 36 : 56),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
@@ -70,7 +71,14 @@ class ContactSection extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(height: stacked ? 16 : 20),
+            SizedBox(height: stacked ? 22 : 28),
+            Container(
+              height: 1,
+              color: Colors.white.withOpacity(0.35),
+            ),
+            SizedBox(height: stacked ? 18 : 22),
+            SocialRow(size: stacked ? 40 : 46, spacing: stacked ? 8 : 10),
+            SizedBox(height: stacked ? 18 : 22),
             Text(
               '$kEmail · $kPhone · CAIRO, EGYPT',
               style: labelStyle(

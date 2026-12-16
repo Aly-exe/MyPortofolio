@@ -17,15 +17,15 @@ class StackSection extends StatelessWidget {
     final bool stacked = metrics.isStacked;
     return PageFrame(
       metrics: metrics,
-      padding: EdgeInsets.only(bottom: stacked ? 26 : 34),
+      padding: EdgeInsets.symmetric(vertical: metrics.sectionSpacing),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           SectionHeading(title: 'STACK', metrics: metrics),
-          SizedBox(height: stacked ? 12 : 16),
+          SizedBox(height: metrics.headingGap),
           Wrap(
-            spacing: stacked ? 6 : 8,
-            runSpacing: stacked ? 6 : 8,
+            spacing: stacked ? 8 : 10,
+            runSpacing: stacked ? 8 : 10,
             children: kStack.map((String item) {
               return StackChip(label: item, metrics: metrics);
             }).toList(),
